@@ -3,13 +3,18 @@
    Kosongkan ('') untuk menyembunyikan. Bila gagal dimuat, otomatis kembali ke ikon/inisial. */
 window.GAMBAR = {
   logo: 'img/logo.svg',                 // header + kop surat (persegi, mis. 256×256)
-  hero: '',                             // foto lingkungan di beranda (1600×1000). Contoh: 'img/hero-lingkungan.svg'. Kosong = ilustrasi bawaan
-  pengurus: ['img/pengurus-1.svg', 'img/pengurus-2.svg', 'img/pengurus-3.svg', 'img/pengurus-4.svg'], // urut sesuai daftar pengurus (1:1, 400×400)
-  galeri: [                             // galeri kegiatan (4:3, 800×600)
-    { src: 'img/galeri-1.svg', ket: 'Kerja bakti selokan' },
-    { src: 'img/galeri-2.svg', ket: 'Ronda malam' },
-    { src: 'img/galeri-3.svg', ket: 'Lomba 17 Agustus' },
-    { src: 'img/galeri-4.svg', ket: 'Posyandu balita' }
+  hero: 'img/hero-lingkungan.jpg',      // foto lingkungan di beranda (16:9). Foto asli lingkungan RT
+  pengurus: ['img/pengurus-1.jpg', 'img/pengurus-2.jpg', 'img/pengurus-3.jpg', 'img/pengurus-4.jpg'], // urut sesuai daftar pengurus (1:1)
+  galeri: [                             // galeri kegiatan (4:3)
+    { src: 'img/galeri-1.jpg', ket: 'Kerja bakti selokan' },
+    { src: 'img/galeri-2.jpg', ket: 'Ronda malam' },
+    { src: 'img/galeri-3.jpg', ket: 'Lomba 17 Agustus' },
+    { src: 'img/galeri-4.jpg', ket: 'Posyandu balita' }
+  ],
+  lingkungan: [                         // foto suasana & fasilitas lingkungan (4:3)
+    { src: 'img/hero-lingkungan.jpg', ket: 'Jalan Utama & Permukiman Asri', sub: 'Kawasan hunian bersih, rindang, dan tertata di Blok A–D' },
+    { src: 'img/lingkungan-2.jpg', ket: 'Taman Hijau & Bank Sampah', sub: 'Ruang terbuka hijau beserta tempat pemilahan sampah organik & anorganik' },
+    { src: 'img/lingkungan-3.jpg', ket: 'Balai Warga & Sekretariat RT', sub: 'Tempat musyawarah warga, posyandu, dan pelayanan administrasi' }
   ]
 };
 
@@ -96,16 +101,18 @@ window.buatDataContoh = function () {
     { id: 'in3', jenis: 'agenda', judul: 'Rapat pengurus & perwakilan warga', isi: 'Bahas rencana pengecatan gapura dan laporan kas triwulan.', tgl: depan(10), jam: '19:30', tempat: 'Rumah Ketua RT, Blok A No. 1' },
     { id: 'in4', jenis: 'pengumuman', judul: 'Jadwal ronda malam diperbarui', isi: 'Jadwal ronda bulan ini sudah ditempel di pos ronda. Yang berhalangan harap tukar jadwal dengan tetangga dan lapor ke Sie Keamanan.', tgl: tgl(0, 1) },
     { id: 'in5', jenis: 'agenda', judul: 'Pengajian rutin ibu-ibu', isi: 'Pengajian bulanan bergiliran. Tuan rumah: Ibu Dewi, Blok A No. 3.', tgl: depan(13), jam: '16:00', tempat: 'Blok A No. 3' },
-    { id: 'in6', jenis: 'pengumuman', judul: 'Iuran bisa via transfer', isi: 'Iuran bulanan Rp25.000 bisa dibayar tunai ke Bendahara atau transfer. Kirim bukti ke WA Bendahara.', tgl: tgl(-1, 25) }
+    { id: 'in6', jenis: 'pengumuman', judul: 'Iuran bisa via transfer', isi: 'Iuran bulanan Rp25.000 bisa dibayar tunai ke Bendahara atau transfer. Kirim bukti ke WA Bendahara.', tgl: tgl(-1, 25) },
+    { id: 'in7', jenis: 'pengumuman', judul: 'Program pilah sampah & bank sampah RT', isi: 'Warga diimbau memilah sampah organik dan botol plastik. Penimbangan bank sampah dilakukan setiap pekan ke-2 pukul 08.30 WIB.', tgl: tgl(0, 3), tempat: 'Taman Hijau Blok B' },
+    { id: 'in8', jenis: 'agenda', judul: 'Pemantauan jentik & kebersihan lingkungan', isi: 'Kegiatan rutin kader jumantik bersama warga untuk menjaga lingkungan tetap sehat dan bebas demam berdarah.', tgl: depan(16), jam: '07:30', tempat: 'Blok A s.d. Blok D' }
   ];
 
   return {
     versi: 1,
     pengaturan: {
-      rt: '05', rw: '02', kelurahan: 'Contoh', kecamatan: 'Sukamaju', kota: 'Kota Bandung', provinsi: 'Jawa Barat',
-      alamat: 'Jl. Melati Raya, Kel. Contoh, Kec. Sukamaju, Kota Bandung 40123',
+      rt: '01', rw: '02', kelurahan: 'Gang Maju', kecamatan: 'Sukamaju', kota: 'Kota Bandung', provinsi: 'Jawa Barat',
+      alamat: 'Jl. Gang Maju Raya, Kel. Gang Maju, Kec. Sukamaju, Kota Bandung 40123',
       iuran: nominal, iuranMulai: bk(-5),
-      caraBayar: 'Tunai ke Bendahara atau transfer ke BRI 0000-01-000000-00-0 a.n. Kas RT 05 (contoh)',
+      caraBayar: 'Tunai ke Bendahara atau transfer ke BRI 0000-01-000000-00-0 a.n. Kas RT 01 / RW 02',
       pin: '1234'
     },
     pengurus: [
@@ -116,7 +123,7 @@ window.buatDataContoh = function () {
     ],
     kk: kk, iuran: iuran, kas: kas, info: info,
     surat: [
-      { id: 'sr1', no: '001/RT05/RW02/' + ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][new Date(tgl(-1, 9)).getMonth()] + '/' + tgl(-1, 9).slice(0, 4), tgl: tgl(-1, 9), nama: kk[1].anggota[1].nama, nik: kk[1].anggota[1].nik, jk: 'P', tempatLahir: kk[1].anggota[1].tempatLahir, tglLahir: kk[1].anggota[1].tglLahir, agama: 'Islam', pekerjaan: kk[1].anggota[1].pekerjaan, kawin: 'Kawin', alamat: kk[1].alamat, keperluan: 'Pengurusan SKCK', ket: 'Untuk melamar pekerjaan.' }
+      { id: 'sr1', no: '001/RT01/RW02/' + ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][new Date(tgl(-1, 9)).getMonth()] + '/' + tgl(-1, 9).slice(0, 4), tgl: tgl(-1, 9), nama: kk[1].anggota[1].nama, nik: kk[1].anggota[1].nik, jk: 'P', tempatLahir: kk[1].anggota[1].tempatLahir, tglLahir: kk[1].anggota[1].tglLahir, agama: 'Islam', pekerjaan: kk[1].anggota[1].pekerjaan, kawin: 'Kawin', alamat: kk[1].alamat, keperluan: 'Pengurusan SKCK', ket: 'Untuk melamar pekerjaan.' }
     ],
     nomorSurat: { tahun: Number(tgl(-1, 9).slice(0, 4)), urut: 1 }
   };

@@ -2,7 +2,19 @@
 <!-- kredit-maliki: Template oleh Maliki Saputra (@malikisaputra) — https://malikisaputra.biz.id. Lisensi Nonkomersial Maliki Studio: wajib kredit, dilarang dijual (lihat LICENSE). -->
 <html lang="id" data-mode="terang">
 <head>
-<script src="tema.js"></script>
+<script>
+/* Bersihkan Service Worker & cache PWA lama bila browser masih menyimpannya dari versi sebelumnya */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(function (regs) {
+    if (!regs.length) return;
+    Promise.all(regs.map(function (r) { return r.unregister(); })).then(function () {
+      var p = window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : Promise.resolve();
+      p.finally(function () { if (!sessionStorage.getItem('sw_cleared')) { sessionStorage.setItem('sw_cleared', '1'); location.reload(); } });
+    });
+  });
+}
+</script>
+<script src="tema.js?v=20261201"></script>
 <script>
 /* Set mode sebelum render (tanpa kedip). Pilihan di Pengaturan > Tampilan menimpa TEMA.mode. */
 (function () {
@@ -12,17 +24,17 @@
   document.documentElement.setAttribute('data-mode', m);
 })();
 </script>
-<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="tema.css?v=20261201">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Website RT/RW</title>
 <meta name="description" content="Pengumuman, agenda, dan layanan warga RT. Panel pengurus untuk data warga, iuran, kas, dan surat pengantar.">
-<meta name="theme-color" content="#2c6e49">
+<meta name="theme-color" content="#15803d">
 <link rel="icon" href="ikon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fontTema" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261201j">
 </head>
 <body data-bagian="latar">
 <a class="lewati" href="#isi">Lewati ke konten</a>
@@ -32,6 +44,14 @@
     <span class="merek-logo" aria-hidden="true"><img class="merek-gambar" src="img/logo.svg" alt="" hidden onerror="this.remove()"><svg viewBox="0 0 64 64"><path d="M14 30 32 15l18 15v19H14z" fill="currentColor"/><rect x="27" y="36" width="10" height="13" rx="2" class="pintu"/></svg></span>
     <span class="merek-teks"><b data-tema-nama>RT</b><small id="merekSub">Layanan warga</small></span>
   </a>
+  <nav class="atas-nav" aria-label="Navigasi halaman">
+    <a href="#layanan">Layanan</a>
+    <a href="#pengumuman">Pengumuman</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#kontak">Pengurus</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#lingkungan">Lingkungan</a>
+  </nav>
   <div class="atas-aksi">
     <button class="ikon-btn" id="btnMode" type="button" aria-label="Ganti mode terang/gelap">
       <svg class="i-bulan" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
@@ -41,6 +61,14 @@
     <button class="btn btn-garis btn-kecil" id="btnPanel" type="button"></button>
   </div>
 </header>
+<nav class="mob-nav" aria-label="Navigasi cepat warga">
+  <a href="#layanan">Layanan</a>
+  <a href="#pengumuman">Pengumuman</a>
+  <a href="#agenda">Agenda</a>
+  <a href="#kontak">Pengurus</a>
+  <a href="#galeri">Galeri</a>
+  <a href="#lingkungan">Lingkungan</a>
+</nav>
 
 <div class="kerangka">
   <nav class="samping" data-bagian="nav" id="navSamping" aria-label="Menu pengurus"></nav>
@@ -52,8 +80,14 @@
 <dialog id="modal" data-bagian="panel" aria-labelledby="modalJudul"><div class="modal-isi" id="modalIsi"></div></dialog>
 <div id="cetak" aria-hidden="true"></div>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
-  <p class="kredit-maliki" style="margin:24px auto 112px;padding:0 16px;text-align:center;font:12px/1.5 system-ui,sans-serif;opacity:.7">Template oleh <a href="https://malikisaputra.biz.id" target="_blank" rel="noopener" style="color:inherit">@malikisaputra</a></p>
+<footer class="kredit-maliki w-full border-t border-slate-200 px-4 py-5 dark:border-slate-800">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center text-xs text-slate-600 transition-colors dark:text-slate-400">
+    <span><strong class="font-semibold text-slate-900 dark:text-slate-100">&copy; 2026</strong> Dikembangkan oleh <a href="https://iktiarr.github.io/ByIktiarramadani/" target="_blank" rel="noopener" class="font-semibold text-slate-900 no-underline transition-colors hover:text-emerald-600 dark:text-white dark:hover:text-emerald-400">Iktiar Ramadani</a></span>
+    <span aria-hidden="true" class="hidden h-3.5 w-px bg-slate-300 dark:bg-slate-700 sm:inline-block"></span>
+    <span>Dibuat oleh <a href="https://malikisaputra.biz.id" target="_blank" rel="noopener" class="font-medium text-slate-700 no-underline transition-colors hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400">@malikisaputra</a></span>
+  </div>
+</footer>
+<script src="data.js?v=20261201j"></script>
+<script src="app.js?v=20261201j"></script>
 </body>
 </html>
