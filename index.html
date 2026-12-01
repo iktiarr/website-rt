@@ -87,7 +87,92 @@ if ('serviceWorker' in navigator) {
     <span>Dibuat oleh <a href="https://malikisaputra.biz.id" target="_blank" rel="noopener" class="font-medium text-slate-700 no-underline transition-colors hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400">@malikisaputra</a></span>
   </div>
 </footer>
-<script src="data.js?v=20261201j"></script>
-<script src="app.js?v=20261201j"></script>
+<script src="data.js?v=20261201k"></script>
+<script src="app.js?v=20261201k"></script>
+<!-- Pop-up Prototipe Standar (Universal) -->
+<style>
+  #protoOverlay[hidden] { display: none !important; }
+  #protoOverlay, #protoOverlay * { box-sizing: border-box; }
+  #protoOverlay {
+    position: fixed; inset: 0; z-index: 9990;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(2, 6, 23, 0.62); backdrop-filter: blur(4px);
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  }
+  .proto-card {
+    width: 100%; max-width: 430px; border-radius: 24px; padding: 24px;
+    background: #ffffff; color: #0f172a; border: 1px solid #e2e8f0;
+    box-shadow: 0 24px 48px -12px rgba(2, 6, 23, 0.28);
+    animation: protoNaik .22s ease;
+  }
+  html.dark .proto-card, html[data-mode="gelap"] .proto-card {
+    background: #0f172a; color: #f8fafc; border-color: #1e293b;
+  }
+  @keyframes protoNaik { from { opacity: 0; transform: translateY(8px); } }
+  .proto-judul { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .proto-teks { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: #475569; }
+  html.dark .proto-teks, html[data-mode="gelap"] .proto-teks { color: #cbd5e1; }
+  .proto-wa-box {
+    margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 14px; border-radius: 16px; text-decoration: none;
+    background: #ecfdf5; border: 1px solid #a7f3d0; color: inherit; transition: border-color .15s, background-color .15s;
+  }
+  .proto-wa-box:hover { border-color: #10b981; background: #d1fae5; }
+  html.dark .proto-wa-box, html[data-mode="gelap"] .proto-wa-box {
+    background: rgba(6, 78, 59, 0.35); border-color: rgba(16, 185, 129, 0.35);
+  }
+  .proto-wa-label { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #047857; }
+  html.dark .proto-wa-label, html[data-mode="gelap"] .proto-wa-label { color: #6ee7b7; }
+  .proto-wa-no { display: block; margin-top: 2px; font-size: 16px; font-weight: 800; }
+  .proto-wa-pill {
+    flex: none; padding: 8px 14px; border-radius: 12px; background: #059669; color: #fff;
+    font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  .proto-aksi { margin-top: 16px; }
+  .proto-btn-tutup {
+    display: inline-flex; width: 100%; align-items: center; justify-content: center;
+    border-radius: 14px; padding: 12px 16px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    background: #f8fafc; color: #1e293b; border: 1px solid #e2e8f0; transition: background-color .15s;
+  }
+  .proto-btn-tutup:hover { background: #f1f5f9; }
+  html.dark .proto-btn-tutup, html[data-mode="gelap"] .proto-btn-tutup {
+    background: #1e293b; color: #f8fafc; border-color: #334155;
+  }
+  html.dark .proto-btn-tutup:hover, html[data-mode="gelap"] .proto-btn-tutup:hover { background: #334155; }
+  @media print { #protoOverlay { display: none !important; } }
+</style>
+<div id="protoOverlay" data-nama="Website Portal Warga & Panel Pengurus RT/RW" data-sekali="1" hidden role="dialog" aria-modal="true" aria-labelledby="protoJudul">
+  <div class="proto-card">
+    <h2 id="protoJudul" class="proto-judul">Aplikasi Masih Prototipe</h2>
+    <p class="proto-teks">Halaman ini merupakan versi prototipe &amp; demo untuk uji coba fitur. Tertarik mengembangkan versi penuh atau custom untuk kebutuhan Anda? Hubungi langsung via WhatsApp:</p>
+    <a id="protoWaBox" class="proto-wa-box" href="https://wa.me/6285143875550" target="_blank" rel="noopener">
+      <div><span class="proto-wa-label">WhatsApp Langsung</span><b class="proto-wa-no">0851-4387-5550</b></div>
+      <span class="proto-wa-pill">Chat WA &rarr;</span>
+    </a>
+    <div class="proto-aksi">
+      <button type="button" id="protoTutupBtn" class="proto-btn-tutup">Lanjut Uji Coba</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var ov = document.getElementById('protoOverlay');
+  if (!ov) return;
+  var sekali = ov.getAttribute('data-sekali') !== '0';
+  var kunci = 'proto-popup-ditutup:' + (location.pathname || '/');
+  var nama = ov.getAttribute('data-nama') || document.title || 'Aplikasi Web';
+  var url = 'https://wa.me/6285143875550?text=' + encodeURIComponent('Halo Kak, saya sudah mencoba prototipe "' + nama + '" dan tertarik untuk informasi / pengembangan lebih lanjut.');
+  var wa = document.getElementById('protoWaBox');
+  if (wa) wa.href = url;
+  var btn = document.getElementById('protoTutupBtn');
+  if (btn) btn.onclick = function () {
+    ov.hidden = true;
+    if (sekali) try { sessionStorage.setItem(kunci, '1'); } catch (e) {}
+  };
+  var sudah = false;
+  if (sekali) try { sudah = sessionStorage.getItem(kunci) === '1'; } catch (e) {}
+  if (!sudah) ov.hidden = false;
+})();
+</script>
 </body>
 </html>
